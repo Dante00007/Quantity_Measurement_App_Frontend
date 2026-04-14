@@ -1,0 +1,43 @@
+<div class="login-container">
+  <div class="login-card">
+    <h2>Welcome Back</h2>
+    <p class="subtitle">Please enter your details</p>
+
+    <form (submit)="onLogin($event)">
+      
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" [formField]="loginForm.email" placeholder="Enter your email">
+        
+        @if (loginForm.email().touched() && loginForm.email().invalid()) {
+          <small class="error-text">
+            {{ loginForm.email().errors()[0]?.message || 'Please enter a valid email address.' }}
+          </small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" [formField]="loginForm.password" placeholder="Enter your password">
+        
+        @if (loginForm.password().touched() && loginForm.password().invalid()) {
+          <small class="error-text">
+            {{ loginForm.password().errors()[0]?.message || 'Password is required (min. 6 characters).' }}
+          </small>
+        }
+      </div>
+
+      <button type="submit" [disabled]="loginForm().invalid() || isLoading()" class="login-btn">
+        {{ isLoading() ? 'Logging in...' : 'Login' }}
+      </button>
+
+      @if (errorMessage()) {
+        <p class="error-banner">{{ errorMessage() }}</p>
+      }
+    </form>
+
+    <div class="footer-links">
+      Don't have an account? <a routerLink="/register">Sign Up</a>
+    </div>
+  </div>
+</div>

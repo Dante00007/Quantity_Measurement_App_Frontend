@@ -1,0 +1,250 @@
+.main-container {
+    display: flex;
+    width: 95%;
+    max-width: 1300px;
+    height: 650px;
+    margin: 40px auto;
+    background: #1e293b;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid #334155;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    animation: dashboardEntry 0.8s ease;
+}
+
+.center-panel {
+    flex: 3;
+    /* Increased from 3 to 4 to push the result panel back */
+    display: flex;
+    flex-direction: column;
+    background: #1e293b;
+}
+
+/* Navs */
+.side-nav {
+    width: 180px;
+    background: #0f172a;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #334155;
+}
+
+.side-nav button {
+    flex: 1;
+    border: none;
+    background: none;
+    color: #94a3b8;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.side-nav button.active {
+    background: #3498db;
+    color: white;
+}
+
+.op-header {
+    display: flex;
+    height: 70px;
+    background: #0f172a;
+    border-bottom: 1px solid #334155;
+}
+
+.op-header button {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: #cbd5e1;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.op-header button.active {
+    color: #3498db;
+    border-bottom: 3px solid #3498db;
+    background: rgba(52, 152, 219, 0.1);
+}
+
+/* Content Body Split */
+.content-body {
+    flex: 1;
+    padding: 0 60px;
+    /* Increased side padding to keep inputs centered but not stretched */
+    display: flex;
+    flex-direction: column;
+}
+
+.flex-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom: 1px solid #334155;
+}
+
+.flex-section:last-child {
+    border-bottom: none;
+}
+
+.centered-content {
+    width: 100%;
+    max-width: 550px;
+    margin: 0 auto;
+}
+
+.flex-section label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #64748b;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+/* Input Groups & Custom Dropdowns */
+.input-group {
+    display: flex;
+    background: #0f172a;
+    border: 2px solid #334155;
+    border-radius: 16px;
+    height: 65px;
+    overflow: visible;
+}
+
+.input-group input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 0 20px;
+    color: #f8fafc;
+    font-size: 1.2rem;
+    font-weight: 700;
+    outline: none;
+}
+
+.custom-dropdown {
+    position: relative;
+    width: 160px;
+    height: 100%;
+    background: #1e293b;
+    border-left: 2px solid #334155;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
+    color: #3498db;
+    font-weight: 800;
+    cursor: pointer;
+    user-select: none;
+    transition: 0.3s;
+}
+
+.custom-dropdown.full-width {
+    width: 100%;
+    border: 2px solid #334155;
+    border-radius: 16px;
+    height: 65px;
+    background: #0f172a;
+}
+
+.chevron {
+    font-size: 0.7rem;
+    opacity: 0.7;
+}
+
+/* The Stylable Options List */
+.options-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 220px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    z-index: 3000;
+    overflow: hidden;
+    animation: menuPop 0.2s ease;
+}
+
+.option-item {
+    padding: 12px 20px;
+    color: #cbd5e1;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.option-item:hover {
+    background: rgba(52, 152, 219, 0.15);
+    color: #3498db;
+    padding-left: 25px;
+}
+
+/* Button & Result */
+.calc-btn {
+    width: 100%;
+    height: 65px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.calc-btn:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.result-panel {
+    flex: 1.2;
+    /* Reduced from 1.5 to 1.2 to match the original proportions */
+    background: linear-gradient(180deg, #1e40af 0%, #0f172a 100%);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-left: 1px solid #334155;
+}
+
+.res-value {
+    font-size: 3.8rem;
+    font-weight: 900;
+    animation: resultPop 0.5s ease;
+}
+
+.res-label {
+    letter-spacing: 2px;
+    opacity: 0.6;
+    font-weight: 600;
+}
+
+@keyframes menuPop {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes resultPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
